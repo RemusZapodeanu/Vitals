@@ -1,0 +1,15 @@
+@echo off
+rem Builds RemeyMonitor.exe with the Visual Studio C++ tools.
+setlocal
+set "PATH=%PATH%;%ProgramFiles(x86)%\Microsoft Visual Studio\Installer"
+set "VS="
+for /f "usebackq delims=" %%i in (`vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VS=%%i"
+if not defined VS (
+    echo Visual Studio C++ tools not found.
+    exit /b 1
+)
+call "%VS%\VC\Auxiliary\Build\vcvars64.bat" >nul || exit /b 1
+cd /d "%~dp0"
+if not exist build mkdir build
+rc /nologo /fo build\app.res src\app.rc || exit /b 1
+cl /nologo /utf-8 /std:c++17 /EHsc /W4 /O2 /GL /MT /DUNICODE /D_UNICODE /Fobuild\ src\main.cpp src\sensors_system.cpp src\sensors_storage.cpp src\sensors_gpu.cpp src\sensors_chip.cpp build\app.res /Fe:RemeyMonitor.exe /link /LTCG /SUBSYSTEM:WINDOWS /MANIFEST:NO /DEPENDENTLOADFLAG:0x800 user32.lib gdi32.lib shell32.lib ole32.lib advapi32.lib dwmapi.lib d2d1.lib dwrite.lib secur32.lib pdh.lib iphlpapi.lib || exit /b 1

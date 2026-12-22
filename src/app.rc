@@ -1,0 +1,32 @@
+#include <windows.h>
+#include "resource.h"
+
+IDI_APP ICON "..\\assets\\app.ico"
+1 RT_MANIFEST "app.manifest"
+
+IDR_AMDFAMILY17 RCDATA "..\\modules\\AMDFamily17.bin"
+IDR_LPCIO RCDATA "..\\modules\\LpcIO.bin"
+IDR_SMBUSPIIX4 RCDATA "..\\modules\\SmbusPIIX4.bin"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Remey"
+            VALUE "FileDescription", "RemeyMonitor"
+            VALUE "FileVersion", "1.0"
+            VALUE "LegalCopyright", "made by Remey"
+            VALUE "ProductName", "RemeyMonitor"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
