@@ -1,9 +1,9 @@
 THIRD-PARTY NOTICES
 
-RemeyMonitor contains the third-party material below.
+Vitals contains the third-party material below.
 
 
-1. PawnIO modules (embedded in RemeyMonitor.exe as resources, unmodified)
+1. PawnIO modules (embedded in Vitals.exe as resources, unmodified)
 
    From PawnIO.Modules 0.2.12: https://github.com/namazso/PawnIO.Modules
 

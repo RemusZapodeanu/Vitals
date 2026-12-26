@@ -1,4 +1,4 @@
-// RemeyMonitor: what every sensor reader hands to the window.
+// Vitals: what every sensor reader hands to the window.
 #pragma once
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX

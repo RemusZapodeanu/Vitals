@@ -9,8 +9,8 @@ IDR_LPCIO RCDATA "..\\modules\\LpcIO.bin"
 IDR_SMBUSPIIX4 RCDATA "..\\modules\\SmbusPIIX4.bin"
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION 1,0,0,0
-PRODUCTVERSION 1,0,0,0
+FILEVERSION 1,1,0,0
+PRODUCTVERSION 1,1,0,0
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
 BEGIN
@@ -18,11 +18,11 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "CompanyName", "Remey"
-            VALUE "FileDescription", "RemeyMonitor"
-            VALUE "FileVersion", "1.0"
+            VALUE "CompanyName", "RemeyTools"
+            VALUE "FileDescription", "Vitals"
+            VALUE "FileVersion", "1.1"
             VALUE "LegalCopyright", "made by Remey"
-            VALUE "ProductName", "RemeyMonitor"
+            VALUE "ProductName", "Vitals"
         END
     END
     BLOCK "VarFileInfo"

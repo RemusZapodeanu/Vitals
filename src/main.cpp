@@ -1,4 +1,4 @@
-// RemeyMonitor: temperatures, clocks, power and fans of this PC in one list, with recording. No updater.
+// Vitals: temperatures, clocks, power and fans of this PC in one list, with recording. No updater.
 #include "sensors.h"
 
 #include <windowsx.h>
@@ -22,8 +22,8 @@
 
 namespace {
 
-const wchar_t kName[] = L"RemeyMonitor";
-const wchar_t kSettingsKey[] = L"Software\\RemeyMonitor";
+const wchar_t kName[] = L"Vitals";
+const wchar_t kSettingsKey[] = L"Software\\Vitals";
 
 // Sizes in 96-dpi units.
 const float kWidth = 540, kDefaultHeight = 1040, kMinHeight = 260;
@@ -250,7 +250,7 @@ void SampleThread() {
             g_record = false;
             g_recordError = true;
         }
-        if (g_recordError) problem = L"Înregistrarea s-a oprit: nu pot scrie în Documents\\RemeyMonitor.";
+        if (g_recordError) problem = L"Înregistrarea s-a oprit: nu pot scrie în Documents\\Vitals.";
         {
             std::lock_guard<std::mutex> lock(g_lock);
             const bool reset = g_reset.exchange(false);
@@ -569,7 +569,7 @@ bool EnableAutostart() {
     const std::wstring xml =
         L"<?xml version=\"1.0\" encoding=\"UTF-16\"?>\r\n"
         L"<Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">\r\n"
-        L"<RegistrationInfo><Description>RemeyMonitor</Description></RegistrationInfo>\r\n"
+        L"<RegistrationInfo><Description>Vitals</Description></RegistrationInfo>\r\n"
         L"<Triggers><LogonTrigger><Enabled>true</Enabled><UserId>" + Xml(who) + L"</UserId></LogonTrigger></Triggers>\r\n"
         L"<Principals><Principal id=\"Author\"><UserId>" + Xml(who) + L"</UserId><LogonType>InteractiveToken</LogonType>"
         L"<RunLevel>HighestAvailable</RunLevel></Principal></Principals>\r\n"
@@ -739,7 +739,7 @@ void AddTrayIcon() {
     data.uCallbackMessage = WM_TRAY;
     data.hIcon = static_cast<HICON>(LoadImageW(g_instance, MAKEINTRESOURCEW(IDI_APP), IMAGE_ICON,
                                                GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), LR_SHARED));
-    wcscpy_s(data.szTip, L"RemeyMonitor (Ctrl+Alt+H)");
+    wcscpy_s(data.szTip, L"Vitals (Ctrl+Alt+H)");
     if (Shell_NotifyIconW(NIM_ADD, &data))
         KillTimer(g_window, kTrayTimer);
     else
@@ -960,7 +960,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
         return 0;
     }
 
-    HANDLE only = CreateMutexW(nullptr, TRUE, L"RemeyMonitor.running");
+    HANDLE only = CreateMutexW(nullptr, TRUE, L"Vitals.running");
     if (!only || GetLastError() == ERROR_ALREADY_EXISTS) {
         if (HWND other = FindWindowW(kName, nullptr)) {
             AllowSetForegroundWindow(ASFW_ANY);
